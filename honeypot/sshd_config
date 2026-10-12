@@ -1,0 +1,6 @@
+Port 2222
+PermitRootLogin yes
+PasswordAuthentication yes
+
+Match User root
+    ChrootDirectory /jail

@@ -1,0 +1,40 @@
+
+services:
+  honeypot_app:
+    build: ./honeypot
+    container_name: honeypot
+    cap_add:
+      - SYS_ADMIN
+    ports:
+      - "2222:2222"
+    networks:
+      - public_net
+    volumes:
+      - shared_logs:/app/shared_logs
+
+  collector_app:
+    build: ./collector
+    container_name: data_collector
+    networks:
+      - internal_net
+    volumes:
+      - shared_logs:/app/shared_logs:ro
+      - collector_db:/app/db
+
+  web_dashboard:
+    build: ./web_ui
+    container_name: web_ui
+    ports:
+      - "8000:8000"
+    networks:
+      - internal_net
+
+networks:
+  public_net:
+    driver: bridge
+  internal_net:
+    driver: bridge
+
+volumes:
+  shared_logs:
+  collector_db:
