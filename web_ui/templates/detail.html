@@ -1,0 +1,38 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Session Details - {{ session_id }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+    <div class="container my-5">
+        <a href="/" class="btn btn-outline-light mb-4">&larr; Back to Dashboard</a>
+        <h2>Session Analysis: <code>{{ session_id }}</code></h2>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card bg-secondary text-light mb-4">
+                    <div class="card-header"><h5>Connection Info</h5></div>
+                    <div class="card-body"><pre class="text-light m-0"><code>{{ connection }}</code></pre></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-secondary text-light mb-4">
+                    <div class="card-header"><h5>Matched Triggers</h5></div>
+                    <div class="card-body"><pre class="text-warning m-0"><code>{{ triggers or 'No critical triggers matched.' }}</code></pre></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-4">
+            <div class="card-header"><h5>Executed Commands</h5></div>
+            <div class="card-body"><pre class="text-info m-0"><code>{{ commands or 'No commands recorded.' }}</code></pre></div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-4">
+            <div class="card-header"><h5>Full Terminal Playback Log</h5></div>
+            <div class="card-body bg-black"><pre class="text-success m-0" style="max-height: 400px; overflow-y: scroll;"><code>{{ terminal }}</code></pre></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -49,6 +49,8 @@ services:
       - "8000:8000"
     networks:
       - internal_net
+    volumes:
+      - collector_db:/app/db:ro
 
 networks:
   public_net:
