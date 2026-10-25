@@ -1,0 +1,103 @@
+body {
+    background-color: #0b0f19;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.875rem;
+}
+
+.container {
+    max-width: 1280px;
+}
+
+/* Header */
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #1f2937;
+}
+
+.brand-header img {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Cards */
+.card-custom {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.card-header-custom {
+    background-color: #0f172a;
+    border-bottom: 1px solid #1f2937;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    padding: 0.5rem 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Metric Cards */
+.metric-card {
+    padding: 0.6rem 1rem !important;
+}
+
+.metric-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    color: #94a3b8 !important;
+    margin-bottom: 0.1rem;
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    color: #f8fafc;
+}
+
+/* Data Table */
+.table-custom {
+    color: #f8fafc;
+    margin: 0;
+}
+
+.table-custom th {
+    border-color: #1f2937 !important;
+    background-color: #0f172a !important;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.6rem 1rem !important;
+}
+
+.table-custom td {
+    border-color: #1f2937 !important;
+    padding: 0.6rem 1rem !important;
+    vertical-align: middle;
+    color: #f8fafc !important;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #1f2937 !important;
+}
+
+/* Code & Terminal Blocks */
+pre {
+    background-color: #030712 !important;
+    border: 1px solid #1f2937;
+    border-radius: 4px;
+    padding: 0.75rem;
+    font-size: 0.8rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
