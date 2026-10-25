@@ -1,6 +1,11 @@
 Port 2222
 PermitRootLogin yes
 PasswordAuthentication yes
+PubkeyAuthentication no
+LogLevel VERBOSE
+
+PermitTTY yes
+DisableForwarding yes
 
 Match User root
-    ChrootDirectory /jail
+    ForceCommand /app/pack_logs.sh
