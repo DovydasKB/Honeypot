@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="jJOa6D5zTEJThScuH3X6">
+    <mxGraphModel dx="1988" dy="166" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;\nflowchart TB\n    A[\&quot;SSH klientas / Testuotojas\&quot;]\n    B[\&quot;Žiniatinklio naršyklė\&quot;]\n\n    subgraph DOCKER[\&quot;Docker aplinka\&quot;]\n        direction TB\n\n        subgraph PUBLIC[\&quot;public_net\&quot;]\n            P[\&quot;SSH tarpinis serveris&lt;br/&gt;ssh_proxy\&quot;]\n        end\n\n        subgraph JAIL[\&quot;jail_net — izoliuotas tinklas\&quot;]\n            H[\&quot;SSH spąstų sistema&lt;br/&gt;honeypot_app\&quot;]\n        end\n\n        subgraph INTERNAL[\&quot;internal_net\&quot;]\n            C[\&quot;Duomenų rinkimo sistema&lt;br/&gt;collector_app\&quot;]\n            W[\&quot;Žiniatinklio valdymo skydelis&lt;br/&gt;web_dashboard\&quot;]\n        end\n\n        L[(\&quot;Bendri žurnalai&lt;br/&gt;shared_logs\&quot;)]\n        D[(\&quot;Surinkti duomenys&lt;br/&gt;collector_db\&quot;)]\n    end\n\n    A --&gt;|\&quot;SSH ryšys :8222 (tik vietiniame kompiuteryje)\&quot;| P\n    P --&gt;|\&quot;SSH ryšio persiuntimas :2222\&quot;| H\n    H --&gt;|\&quot;Įrašo veiksmus ir žurnalus\&quot;| L\n    L --&gt;|\&quot;Nuskaito užbaigtas sesijas\&quot;| C\n    C --&gt;|\&quot;Išsaugo surinktus duomenis\&quot;| D\n    D --&gt;|\&quot;Tik skaitymo prieiga\&quot;| W\n    B --&gt;|\&quot;HTTP ryšys :8000\&quot;| W\n\n    classDef default fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1px\n    classDef container fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1px\n    classDef volume fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1px\n    classDef client fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1px\n\n    class A,B client\n    class P,H,C,W container\n    class L,D volume\n\n    style DOCKER fill:#ffffff,stroke:#000000,color:#000000\n    style PUBLIC fill:#ffffff,stroke:#000000,color:#000000\n    style JAIL fill:#ffffff,stroke:#000000,color:#000000\n    style INTERNAL fill:#ffffff,stroke:#000000,color:#000000\n\n    linkStyle default stroke:#000000,stroke-width:1px,color:#000000\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="yw-9tj2CR2uf-MyQL71U-41">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Docker aplinka" mermaidId="n:DOCKER" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Docker aplinka" id="yw-9tj2CR2uf-MyQL71U-42">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="1176" width="454" x="100" y="1798" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Užpuolikas" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SSH klientas / Testuotojas" id="yw-9tj2CR2uf-MyQL71U-57">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="350" y="1616" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Admin/Browser" mermaidId="n:B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Žiniatinklio naršyklė" id="yw-9tj2CR2uf-MyQL71U-58">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="148" y="1616" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:A-&gt;P#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="SSH ryšys :8222 (tik vietiniame kompiuteryje)" id="yw-9tj2CR2uf-MyQL71U-59">
+          <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-57" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-49">
+            <mxGeometry relative="1" x="-0.4842" y="34" as="geometry">
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:B-&gt;W#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="HTTP ryšys :8000" id="yw-9tj2CR2uf-MyQL71U-60">
+          <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-45">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="internal_net" mermaidId="n:INTERNAL" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="internal_net" id="yw-9tj2CR2uf-MyQL71U-43">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="180" width="402" x="124" y="2528" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="jail_net — izoliuotas tinklas" mermaidId="n:JAIL" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="jail_net — izoliuotas tinklas" id="yw-9tj2CR2uf-MyQL71U-46">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="159" width="204" x="326" y="2104" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="public_net" mermaidId="n:PUBLIC" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="public_net" id="yw-9tj2CR2uf-MyQL71U-48">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="159" width="200" x="326" y="1856" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Bendri žurnalai&#xa;shared_logs" mermaidId="n:L" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Bendri žurnalai&#xa;shared_logs" id="yw-9tj2CR2uf-MyQL71U-50">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="144" x="354" y="2341" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Surinkti duomenys&#xa;collector_db" mermaidId="n:D" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Surinkti duomenys&#xa;collector_db" id="yw-9tj2CR2uf-MyQL71U-51">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="128" width="144" x="253" y="2822" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SSH ryšio persiuntimas" mermaidId="e:P-&gt;H#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="SSH ryšio persiuntimas :2222" id="yw-9tj2CR2uf-MyQL71U-52">
+          <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-49" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-47">
+            <mxGeometry relative="1" x="-0.1429" y="14" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Įrašo veiksmus" mermaidId="e:H-&gt;L#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="Įrašo veiksmus ir žurnalus" id="yw-9tj2CR2uf-MyQL71U-53">
+          <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-47" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-50">
+            <mxGeometry relative="1" y="14" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:L-&gt;C#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.5;exitY=1;entryX=0.5;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="Nuskaito užbaigtas sesijas" id="yw-9tj2CR2uf-MyQL71U-54">
+          <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-50" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.5;exitY=1;entryX=0.5;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-44">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Išsaugo surinktus duomenis" mermaidId="e:C-&gt;D#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.5;exitY=0.98;entryX=0.64;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="Išsaugo surinktus duomenis" id="yw-9tj2CR2uf-MyQL71U-55">
+          <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.5;exitY=0.98;entryX=0.64;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-51">
+            <mxGeometry relative="1" x="0.0315" y="30" as="geometry">
+              <mxPoint x="24" y="-12" as="offset" />
+              <Array as="points">
+                <mxPoint x="426" y="2717" />
+                <mxPoint x="426" y="2792" />
+                <mxPoint x="345" y="2792" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Duomenys vaizduojami UI" mermaidId="e:D-&gt;W#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.36;exitY=0;entryX=0.5;entryY=0.99;targetPerimeterSpacing=4;" mermaidBaseValue="Tik skaitymo prieiga" id="yw-9tj2CR2uf-MyQL71U-56">
+          <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-51" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.36;exitY=0;entryX=0.5;entryY=0.99;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-45">
+            <mxGeometry relative="1" x="0.0128" y="30" as="geometry">
+              <mxPoint x="6" y="18" as="offset" />
+              <Array as="points">
+                <mxPoint x="305" y="2792" />
+                <mxPoint x="224" y="2792" />
+                <mxPoint x="224" y="2717" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="SSH spąstų sistema&#xa;honeypot_app" mermaidId="n:H" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SSH spąstų sistema&#xa;honeypot_app" id="yw-9tj2CR2uf-MyQL71U-47">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="350" y="2152" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SSH tarpinis serveris&#xa;ssh_proxy" mermaidId="n:P" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SSH tarpinis serveris&#xa;ssh_proxy" id="yw-9tj2CR2uf-MyQL71U-49">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="350" y="1904" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Duomenų rinkimo sistema&#xa;collector_app" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Duomenų rinkimo sistema&#xa;collector_app" id="yw-9tj2CR2uf-MyQL71U-44">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="350" y="2587" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Valdymo Dashboard&lt;br&gt;web_dashboard" mermaidId="n:W" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Žiniatinklio valdymo skydelis&#xa;web_dashboard" id="yw-9tj2CR2uf-MyQL71U-45">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="148" y="2576" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
