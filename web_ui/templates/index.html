@@ -11,32 +11,24 @@
             <img src="{{ url_for('static', filename='honpot.png') }}" alt="Honeypot Logo" onerror="this.style.display='none'">
             <h1 class="h1 m-0 fw-bold text-light">Honeypot Dashboard</h1>
         </div>
-        
+
         <div class="row g-2 mb-3">
-            <div class="col-md-4">
-                <div class="card card-custom metric-card">
-                    <span class="small text-uppercase fw-bold metric-title">Total Captured Sessions</span>
-                    <h4 class="metric-value">{{ total_attacks }}</h4>
+            {% for title, value in [
+                ("Total Captured Sessions", total_attacks),
+                ("Unique Attacker IPs", unique_ips),
+                ("Security Triggers Matched", total_triggers)
+            ] %}
+                <div class="col-md-4">
+                    <div class="card card-custom metric-card">
+                        <span class="small text-uppercase fw-bold metric-title">{{ title }}</span>
+                        <h4 class="metric-value">{{ value }}</h4>
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card card-custom metric-card">
-                    <span class="small text-uppercase fw-bold metric-title">Unique Attacker IPs</span>
-                    <h4 class="metric-value">{{ unique_ips }}</h4>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card card-custom metric-card">
-                    <span class="small text-uppercase fw-bold metric-title">Security Triggers Matched</span>
-                    <h4 class="metric-value">{{ total_triggers }}</h4>
-                </div>
-            </div>
+            {% endfor %}
         </div>
 
         <div class="card card-custom">
-            <div class="card-header card-header-custom">
-                Captured Attack Sessions
-            </div>
+            <div class="card-header card-header-custom">Captured Attack Sessions</div>
             <div class="card-body p-0">
                 <table class="table table-dark table-custom table-hover align-middle">
                     <thead>
@@ -50,17 +42,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {% for s in sessions %}
-                        <tr>
-                            <td class="ps-3"><code>{{ s.id }}</code></td>
-                            <td><span class="badge bg-danger bg-opacity-75">{{ s.ip }}</span></td>
-                            <td>{{ s.started }}</td>
-                            <td>{{ s.commands_count }}</td>
-                            <td><span class="badge bg-warning text-dark">{{ s.triggers_count }}</span></td>
-                            <td class="text-end pe-3"><a href="/session/{{ s.id }}" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 0.75rem;">View</a></td>
-                        </tr>
+                        {% for session in sessions %}
+                            <tr>
+                                <td class="ps-3"><code>{{ session.id }}</code></td>
+                                <td><span class="badge bg-danger bg-opacity-75">{{ session.ip }}</span></td>
+                                <td>{{ session.started }}</td>
+                                <td>{{ session.commands_count }}</td>
+                                <td><span class="badge bg-warning text-dark">{{ session.triggers_count }}</span></td>
+                                <td class="text-end pe-3">
+                                    <a href="{{ url_for('session_detail', session_id=session.id) }}" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 0.75rem;">View</a>
+                                </td>
+                            </tr>
                         {% else %}
-                        <tr><td colspan="6" class="text-center py-4" style="color: #94a3b8;">No intrusion sessions captured yet.</td></tr>
+                            <tr>
+                                <td colspan="6" class="text-center py-4" style="color: #94a3b8;">No intrusion sessions captured yet.</td>
+                            </tr>
                         {% endfor %}
                     </tbody>
                 </table>

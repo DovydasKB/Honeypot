@@ -24,7 +24,6 @@ body {
     object-fit: contain;
 }
 
-/* Cards */
 .card-custom {
     background-color: #111827;
     border: 1px solid #1f2937;
@@ -43,7 +42,6 @@ body {
     letter-spacing: 0.04em;
 }
 
-/* Metric Cards */
 .metric-card {
     padding: 0.6rem 1rem !important;
 }
@@ -63,26 +61,27 @@ body {
     color: #f8fafc;
 }
 
-/* Data Table */
 .table-custom {
     color: #f8fafc;
     margin: 0;
 }
 
-.table-custom th {
+.table-custom th,
+.table-custom td {
     border-color: #1f2937 !important;
+    padding: 0.6rem 1rem !important;
+}
+
+.table-custom th {
     background-color: #0f172a !important;
     color: #94a3b8;
     font-weight: 600;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 0.6rem 1rem !important;
 }
 
 .table-custom td {
-    border-color: #1f2937 !important;
-    padding: 0.6rem 1rem !important;
     vertical-align: middle;
     color: #f8fafc !important;
 }
@@ -91,7 +90,6 @@ body {
     background-color: #1f2937 !important;
 }
 
-/* Code & Terminal Blocks */
 pre {
     background-color: #030712 !important;
     border: 1px solid #1f2937;

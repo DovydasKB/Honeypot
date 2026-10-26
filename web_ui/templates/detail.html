@@ -9,28 +9,21 @@
     <div class="container my-4">
         <div class="d-flex align-items-center justify-content-between mb-3">
             <h2 class="h6 m-0 font-monospace" style="color: #94a3b8;">Session: <span class="text-light">{{ session_id }}</span></h2>
-            <a href="/" class="btn btn-outline-light btn-sm py-0 px-2" style="font-size: 0.75rem;">&larr; Back to Dashboard</a>
+            <a href="/" class="btn btn-outline-light btn-sm py-0 px-2" style="font-size: 0.75rem;"> Back to Dashboard</a>
         </div>
-        
-        <div class="card card-custom mb-3">
-            <div class="card-header card-header-custom">Connection Info</div>
-            <div class="card-body p-2"><pre class="text-light m-0"><code>{{ connection or 'No connection metadata available.' }}</code></pre></div>
-        </div>
-
-        <div class="card card-custom mb-3">
-            <div class="card-header card-header-custom">Matched Triggers</div>
-            <div class="card-body p-2"><pre class="text-warning m-0"><code>{{ triggers or 'No critical triggers matched.' }}</code></pre></div>
-        </div>
-
-        <div class="card card-custom mb-3">
-            <div class="card-header card-header-custom">Executed Commands</div>
-            <div class="card-body p-2"><pre class="text-info m-0"><code>{{ commands or 'No commands recorded.' }}</code></pre></div>
-        </div>
-
-        <div class="card card-custom mb-3">
-            <div class="card-header card-header-custom">Full Terminal Playback Log</div>
-            <div class="card-body p-2"><pre class="text-success m-0" style="max-height: 350px; overflow-y: scroll;"><code>{{ terminal or 'No terminal log recorded.' }}</code></pre></div>
-        </div>
+        {% for title, content, empty_text, color in [
+            ("Connection Info", connection, "No connection metadata available.", "text-light"),
+            ("Matched Triggers", triggers, "No critical triggers matched.", "text-warning"),
+            ("Executed Commands", commands, "No commands recorded.", "text-info"),
+            ("Full Terminal Output", terminal, "No terminal log recorded.", "text-success")
+        ] %}
+            <div class="card card-custom mb-3">
+                <div class="card-header card-header-custom">{{ title }}</div>
+                <div class="card-body p-2">
+                    <pre class="{{ color }} m-0"{% if title == "Full Terminal Output" %} style="max-height: 350px; overflow-y: scroll;"{% endif %}><code>{{ content or empty_text }}</code></pre>
+                </div>
+            </div>
+        {% endfor %}
     </div>
 </body>
 </html>
