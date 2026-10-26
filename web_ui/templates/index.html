@@ -7,13 +7,11 @@
 </head>
 <body>
     <div class="container my-4">
-        <!-- Logo and Title Header -->
         <div class="brand-header">
             <img src="{{ url_for('static', filename='honpot.png') }}" alt="Honeypot Logo" onerror="this.style.display='none'">
             <h1 class="h1 m-0 fw-bold text-light">Honeypot Dashboard</h1>
         </div>
         
-        <!-- Metric Cards -->
         <div class="row g-2 mb-3">
             <div class="col-md-4">
                 <div class="card card-custom metric-card">
@@ -35,7 +33,6 @@
             </div>
         </div>
 
-        <!-- Sessions Table -->
         <div class="card card-custom">
             <div class="card-header card-header-custom">
                 Captured Attack Sessions
