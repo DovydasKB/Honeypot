@@ -4,12 +4,17 @@
 FROM alpine:latest
 
 RUN apk update && \
-    apk add --no-cache openssh squashfs-tools dcron \
+    apk add --no-cache openssh-server-pam openssh-keygen linux-pam squashfs-tools dcron \
     util-linux-misc setpriv inotify-tools
 
 RUN ssh-keygen -A
 COPY sshd_config /etc/ssh/sshd_config
-RUN echo "root:12345" | chpasswd
+COPY pam_sshd /etc/pam.d/sshd
+COPY auth_4th.sh /app/auth_4th.sh
+RUN sed -i 's/^root:!/root:*/' /etc/shadow && \
+    sed -i 's/\r$//' /app/auth_4th.sh /etc/pam.d/sshd && \
+    chmod +x /app/auth_4th.sh
+RUN chmod +x /app/auth_4th.sh
 RUN mkdir -p /jail/dev /jail/etc/apk /app/shared_logs /jail/tmp /jail/proc /jail/root
 
 RUN chmod 1777 /jail/tmp
@@ -17,7 +22,7 @@ RUN cp /etc/apk/repositories /jail/etc/apk/ && \
     cp -r /etc/apk/keys /jail/etc/apk/
     
 RUN apk add --root /jail --initdb --no-cache \
-    alpine-base bash nano curl setpriv
+    alpine-base bash nano curl setpriv util-linux-misc
 
 RUN rm -f /jail/dev/null /jail/dev/zero /jail/dev/urandom && \
     cp -a /dev/null /jail/dev/null && \
@@ -41,9 +46,7 @@ RUN echo "Database backup 2024" \
     > /jail/root/backups/database_backup.sql
 
 
-RUN sed -i 's/^root:x:0:0:/root:x:1000:1000:/' /jail/etc/passwd && \
-    sed -i 's/^root:x:0:/root:x:1000:/' /jail/etc/group && \
-    chown -R 1000:1000 /jail/root /jail/tmp
+RUN chown -R 1000:1000 /jail/root /jail/tmp
 
 RUN rm -f /jail/root/.ash_history && \
     printf '\nexport HISTFILE=/dev/null\nexport HISTSIZE=0\n' \

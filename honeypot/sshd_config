@@ -2,10 +2,12 @@ Port 2222
 PermitRootLogin yes
 PasswordAuthentication yes
 PubkeyAuthentication no
+UsePAM yes
+KbdInteractiveAuthentication no
+MaxAuthTries 6
 LogLevel VERBOSE
 
 PermitTTY yes
 DisableForwarding yes
-
 Match User root
     ForceCommand /app/pack_logs.sh

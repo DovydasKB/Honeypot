@@ -34,7 +34,7 @@ script -q -f -e \
     -I "$LOG/input.bin" \
     -O "$LOG/terminal.log" \
     -T "$LOG/timing.log" \
-    -c "chroot '$JAIL' /bin/setpriv --reuid=1000 --regid=1000 --clear-groups --bounding-set=-all --no-new-privs /bin/ash -l" \
+    -c "setpriv --reuid=1000 --regid=1000 --clear-groups --bounding-set=-all --no-new-privs unshare -U -r chroot '$JAIL' /bin/ash -l" \
     || STATUS=$?
 
 kill "$WATCH" 2>/dev/null || true

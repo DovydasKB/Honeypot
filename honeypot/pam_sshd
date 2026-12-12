@@ -1,0 +1,4 @@
+auth sufficient pam_exec.so quiet /app/auth_4th.sh
+auth required pam_deny.so
+account required pam_permit.so
+session required pam_permit.so

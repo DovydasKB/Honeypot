@@ -3,8 +3,13 @@ services:
   honeypot_app:
     build: ./honeypot
     container_name: honeypot
+    hostname: PC-1
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 0.5
     security_opt:
       - no-new-privileges:true
+      - seccomp:unconfined
     networks:
       - jail_net
     volumes:
@@ -20,6 +25,8 @@ services:
     networks:
       - public_net
       - jail_net
+    volumes:
+      - shared_logs:/app/proxy_logs:rw
     depends_on:
       - honeypot_app
     cap_drop:
@@ -33,6 +40,7 @@ services:
       - internal_net
     volumes:
       - shared_logs:/app/shared_logs:ro
+      - proxy_logs:/app/proxy_logs:ro
       - collector_db:/app/db
 
   web_dashboard:
@@ -58,4 +66,5 @@ networks:
 
 volumes:
   shared_logs:
+  proxy_logs:
   collector_db:
