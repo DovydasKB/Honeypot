@@ -46,6 +46,7 @@ services:
   web_dashboard:
     build: ./web_ui
     container_name: web_ui
+    restart: unless-stopped
     ports:
       - "8000:8000"
     networks:
