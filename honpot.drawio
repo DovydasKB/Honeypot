@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.1 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.1">
   <diagram name="Page-1" id="jJOa6D5zTEJThScuH3X6">
-    <mxGraphModel dx="1333" dy="927" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="933" dy="649" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -33,7 +33,12 @@
         </UserObject>
         <UserObject label="" mermaidId="e:B-&gt;W#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="HTTP ryšys :8000" id="yw-9tj2CR2uf-MyQL71U-60">
           <mxCell edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;strokeColor=default;strokeWidth=1;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=none;fontFamily=Recursive;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="yw-9tj2CR2uf-MyQL71U-45">
-            <mxGeometry relative="1" as="geometry" />
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="160" y="1683" />
+                <mxPoint x="160" y="2576" />
+              </Array>
+            </mxGeometry>
           </mxCell>
         </UserObject>
         <UserObject label="internal_net" mermaidId="n:INTERNAL" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="internal_net" id="yw-9tj2CR2uf-MyQL71U-43">
@@ -126,6 +131,34 @@
         <UserObject label="Valdymo Dashboard&lt;br&gt;web_dashboard" mermaidId="n:W" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Žiniatinklio valdymo skydelis&#xa;web_dashboard" id="yw-9tj2CR2uf-MyQL71U-45">
           <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="108" width="152" x="148" y="2576" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="UsVJ3jGUJmCqLD9rNyJy-1" edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="yw-9tj2CR2uf-MyQL71U-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="UsVJ3jGUJmCqLD9rNyJy-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="1948" />
+              <mxPoint x="250" y="2341" />
+            </Array>
+            <mxPoint x="250" y="2240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UsVJ3jGUJmCqLD9rNyJy-2" connectable="0" parent="UsVJ3jGUJmCqLD9rNyJy-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="IP adreso fiksavimas" vertex="1">
+          <mxGeometry relative="1" x="-0.3057" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UsVJ3jGUJmCqLD9rNyJy-4" edge="1" parent="yw-9tj2CR2uf-MyQL71U-41" source="UsVJ3jGUJmCqLD9rNyJy-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="yw-9tj2CR2uf-MyQL71U-44">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="2395" />
+              <mxPoint x="340" y="2580" />
+              <mxPoint x="410" y="2580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="&lt;div style=&quot;color: rgb(167, 219, 247); background-color: rgb(1, 22, 39); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; line-height: 19px; white-space: pre;&quot;&gt;&lt;span style=&quot;color: #d3eed6;&quot;&gt;proxy_logs&lt;/span&gt;&lt;/div&gt;" mermaidId="n:L" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Bendri žurnalai&#xa;shared_logs" id="UsVJ3jGUJmCqLD9rNyJy-3">
+          <mxCell parent="yw-9tj2CR2uf-MyQL71U-41" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=default;strokeColor=default;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="144" x="182" y="2341" as="geometry" />
           </mxCell>
         </UserObject>
       </root>
