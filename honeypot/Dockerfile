@@ -53,6 +53,7 @@ RUN chown -R 1000:1000 /jail/root /jail/tmp
 RUN rm -f /jail/root/.ash_history && \
     printf '\nexport HISTFILE=/dev/null\nexport HISTSIZE=0\n' \
     >> /jail/etc/profile    
+RUN rm -f /jail/bin/ps
 COPY fake_ps.sh /jail/bin/ps
 RUN sed -i 's/\r$//' /jail/bin/ps && chmod 755 /jail/bin/ps
 
