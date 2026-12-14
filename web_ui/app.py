@@ -20,6 +20,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 DB_PATH = "/app/db/sessions"
 SOURCE_SESSION_PATH = "/app/source_logs/sessions"
+MAX_VISIBLE_EVIDENCE = 5
 SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]+$")
 SESSION_FILES = (
     "archive.log",
@@ -42,9 +43,37 @@ MITRE_RULES = (
         (re.compile(r"/etc/shadow\b", re.IGNORECASE),),
     ),
     (
+        "T1016",
+        "System Network Configuration Discovery",
+        (
+            re.compile(
+                r"\bifconfig\b|\bip\s+(?:addr(?:ess)?|route|link)\b|"
+                r"\broute\s+(?:-n|show)\b|\barp\s+-a\b|\bnslookup\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (re.compile(r"/etc/(?:hosts|resolv\.conf)\b", re.IGNORECASE),),
+    ),
+    (
+        "T1033",
+        "System Owner/User Discovery",
+        (re.compile(r"\b(?:whoami|id|who|w|users|logname)\b", re.IGNORECASE),),
+        (),
+    ),
+    (
         "T1046",
         "Network Service Discovery",
         (re.compile(r"\bnmap\b", re.IGNORECASE),),
+        (),
+    ),
+    (
+        "T1049",
+        "System Network Connections Discovery",
+        (
+            re.compile(
+                r"\b(?:ss|netstat)\b|\blsof\s+-i(?:\b|$)", re.IGNORECASE
+            ),
+        ),
         (),
     ),
     (
@@ -79,13 +108,20 @@ MITRE_RULES = (
     (
         "T1083",
         "File and Directory Discovery",
-        (re.compile(r"\b(?:ls|find|locate|tree|stat)\b", re.IGNORECASE),),
+        (
+            re.compile(
+                r"\b(?:ls|find|locate|tree|stat|du|file|readlink)\b",
+                re.IGNORECASE,
+            ),
+        ),
         (),
     ),
     (
         "T1087.001",
         "Account Discovery: Local Account",
-        (),
+        (
+            re.compile(r"/etc/passwd\b|\bgetent\s+passwd\b", re.IGNORECASE),
+        ),
         (re.compile(r"/etc/passwd\b", re.IGNORECASE),),
     ),
     (
@@ -93,6 +129,37 @@ MITRE_RULES = (
         "Ingress Tool Transfer",
         (re.compile(r"\b(?:wget|curl|tftp|scp|sftp)\b", re.IGNORECASE),),
         (),
+    ),
+    (
+        "T1552.001",
+        "Unsecured Credentials: Credentials In Files",
+        (
+            re.compile(
+                r"/(?:[^/\s]+/)*(?:\.env|credentials?(?:\.[\w.-]+)?|"
+                r"secrets?(?:\.[\w.-]+)?)\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            re.compile(
+                r"/(?:[^/\s]+/)*(?:\.env|credentials?(?:\.[\w.-]+)?|"
+                r"secrets?(?:\.[\w.-]+)?)\b",
+                re.IGNORECASE,
+            ),
+        ),
+    ),
+    (
+        "T1560.001",
+        "Archive Collected Data: Archive via Utility",
+        (
+            re.compile(r"\b(?:tar|zip|gzip|bzip2|xz|7z)\b", re.IGNORECASE),
+        ),
+        (
+            re.compile(
+                r"\.(?:tar(?:\.(?:gz|bz2|xz))?|tgz|zip|7z|gz|bz2|xz)\b",
+                re.IGNORECASE,
+            ),
+        ),
     ),
 )
 
@@ -227,6 +294,7 @@ def session_detail(session_id):
         terminal=read_file(os.path.join(session_dir, "terminal.log")),
         file_events=file_events,
         techniques=identify_mitre_techniques(commands, file_events),
+        max_visible_evidence=MAX_VISIBLE_EVIDENCE,
         files=[
             name
             for name in SESSION_FILES

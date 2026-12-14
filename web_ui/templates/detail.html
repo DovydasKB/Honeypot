@@ -26,10 +26,20 @@
                         <strong class="text-info">{{ technique.id }}</strong>
                         <span class="text-light">{{ technique.name }}</span>
                         <ul class="mb-0 mt-1 text-secondary">
-                            {% for evidence in technique.evidence %}
+                            {% for evidence in technique.evidence[:max_visible_evidence] %}
                                 <li><code>{{ evidence }}</code></li>
                             {% endfor %}
                         </ul>
+                        {% if technique.evidence|length > max_visible_evidence %}
+                            <details class="mt-1">
+                                <summary class="text-info">Show remaining {{ technique.evidence|length - max_visible_evidence }} of {{ technique.evidence|length }} evidence lines</summary>
+                                <ul class="mb-0 mt-1 text-secondary">
+                                    {% for evidence in technique.evidence[max_visible_evidence:] %}
+                                        <li><code>{{ evidence }}</code></li>
+                                    {% endfor %}
+                                </ul>
+                            </details>
+                        {% endif %}
                     </div>
                 {% else %}
                     <span class="text-secondary">No technique matches found.</span>

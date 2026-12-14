@@ -20,6 +20,25 @@ class MitreDetectionTests(unittest.TestCase):
         self.assertIn("T1059.004", by_id)
         self.assertEqual(by_id["T1003.008"]["evidence"], ["cat /etc/shadow"])
 
+    def test_detects_user_network_credentials_and_archive_techniques(self):
+        detections = app.identify_mitre_techniques(
+            "whoami\nip addr\nss -tulpn\n"
+            "cat /root/backups/.env\n"
+            "tar -czf /tmp/demo.tar.gz /root/backups\n"
+            "getent passwd\n",
+            "OPEN /etc/resolv.conf\n"
+            "OPEN /app/runtime/demo/root/backups/.env\n"
+            "CREATE /tmp/demo.tar.gz\n",
+        )
+
+        by_id = {detection["id"]: detection for detection in detections}
+        self.assertIn("T1016", by_id)
+        self.assertIn("T1033", by_id)
+        self.assertIn("T1049", by_id)
+        self.assertIn("T1087.001", by_id)
+        self.assertIn("T1552.001", by_id)
+        self.assertIn("T1560.001", by_id)
+
 
 class SessionFileRouteTests(unittest.TestCase):
     def setUp(self):
@@ -58,6 +77,19 @@ class SessionFileRouteTests(unittest.TestCase):
         self.assertIn(b"MITRE ATT&CK Technique Matches", response.data)
         self.assertIn(b"commands.log", response.data)
         self.assertIn(b"Delete", response.data)
+
+    def test_detail_collapses_evidence_after_five_lines(self):
+        commands = "\n".join(f"echo evidence-{index}" for index in range(1, 8))
+        with open(os.path.join(self.session_dir, "commands.log"), "wb") as log:
+            log.write(commands.encode("utf-8"))
+
+        response = self.client.get(f"/session/{self.session_id}")
+        page = response.data
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Show remaining 2 of 7 evidence lines", page)
+        self.assertLess(page.index(b"echo evidence-5"), page.index(b"<details"))
+        self.assertLess(page.index(b"<details"), page.index(b"echo evidence-6"))
 
     def test_rejects_unlisted_download_file(self):
         response = self.client.get(
