@@ -1,5 +1,4 @@
 # Honeypot
-Honeypot
 Atsisiuntus archyvą jį reikia išarchyvuoti, pasileisti Docker ir paleisti konsolėje arba Visual Studio Code terminale komandą (komandas leisti išarchyvuotame aplankale): docker compose up -d  arba docker compose up -d --build 
 Paleidus konteinerius yra du keliai:
 1.	Užpuoliko kelias.
