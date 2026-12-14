@@ -20,6 +20,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 DB_PATH = "/app/db/sessions"
 SOURCE_SESSION_PATH = "/app/source_logs/sessions"
+PROXY_LOG_PATH = "/app/source_logs/ips.jsonl"
 MAX_VISIBLE_EVIDENCE = 5
 SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]+$")
 SESSION_FILES = (
@@ -319,6 +320,60 @@ def read_file(path):
         return ""
 
 
+def get_proxy_connection_info(session_id, connection_json):
+    try:
+        connection = json.loads(connection_json)
+    except json.JSONDecodeError:
+        return connection_json
+
+    if not isinstance(connection, dict):
+        return connection_json
+
+    started = connection.get("started")
+    if not isinstance(started, str):
+        return connection_json
+
+    nearest_event = None
+    for line_number, line in enumerate(read_file(PROXY_LOG_PATH).splitlines(), 1):
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            app.logger.warning(
+                "Ignoring malformed proxy log entry on line %d", line_number
+            )
+            continue
+
+        if not isinstance(event, dict):
+            app.logger.warning(
+                "Ignoring invalid proxy log entry on line %d", line_number
+            )
+            continue
+
+        event_time = event.get("time")
+        if (
+            isinstance(event_time, str)
+            and event_time <= started
+            and (
+                nearest_event is None
+                or event_time > nearest_event["time"]
+            )
+        ):
+            nearest_event = event
+
+    if nearest_event is None:
+        return connection_json
+
+    return json.dumps(
+        {
+            "session_id": session_id,
+            "ip": nearest_event.get("ip", "unknown"),
+            "started": nearest_event["time"],
+            "port": nearest_event.get("port", "unknown"),
+        },
+        indent=2,
+    )
+
+
 def identify_mitre_techniques(commands, file_events):
     command_lines = commands.splitlines()
     file_lines = file_events.splitlines()
@@ -435,7 +490,10 @@ def session_detail(session_id):
     return render_template(
         "detail.html",
         session_id=session_id,
-        connection=read_file(os.path.join(session_dir, "connection.json")),
+        connection=get_proxy_connection_info(
+            session_id,
+            read_file(os.path.join(session_dir, "connection.json")),
+        ),
         commands=commands,
         triggers=read_file(os.path.join(session_dir, "triggers.log")),
         terminal=read_file(os.path.join(session_dir, "terminal.log")),
