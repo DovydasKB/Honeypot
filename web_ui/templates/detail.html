@@ -9,11 +9,47 @@
     <div class="container my-4">
         <div class="d-flex align-items-center justify-content-between mb-3">
             <h2 class="h6 m-0 font-monospace" style="color: #94a3b8;">Session: <span class="text-light">{{ session_id }}</span></h2>
-            <a href="/" class="btn btn-outline-light btn-sm py-0 px-2" style="font-size: 0.75rem;"> Back to Dashboard</a>
+            <div class="d-flex align-items-center gap-2">
+                <form method="post" action="{{ url_for('delete_session', session_id=session_id) }}" class="m-0" onsubmit="return confirm('Permanently delete this session and its files?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center py-0 px-2" style="font-size: 0.75rem; height: 24px;">Delete Session</button>
+                </form>
+                <a href="/" class="btn btn-outline-light btn-sm d-inline-flex align-items-center py-0 px-2" style="font-size: 0.75rem; height: 24px;">Back to Dashboard</a>
+            </div>
+        </div>
+        </div>
+        <div class="card card-custom mb-3">
+            <div class="card-header card-header-custom">MITRE ATT&CK Technique Matches</div>
+            <div class="card-body py-2 px-3">
+                {% for technique in techniques %}
+                    <div class="border-bottom border-secondary py-1{% if loop.first %} pt-0{% endif %}">
+                        <strong class="text-info">{{ technique.id }}</strong>
+                        <span class="text-light">{{ technique.name }}</span>
+                        <ul class="mb-0 mt-1 text-secondary">
+                            {% for evidence in technique.evidence %}
+                                <li><code>{{ evidence }}</code></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% else %}
+                    <span class="text-secondary">No technique matches found.</span>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card card-custom mb-3">
+            <div class="card-header card-header-custom">Session Files</div>
+            <div class="card-body d-flex flex-wrap gap-2">
+                {% for filename in files %}
+                    <a class="btn btn-sm btn-outline-info" href="{{ url_for('download_session_file', session_id=session_id, filename=filename) }}">{{ filename }} <span aria-hidden="true">↓</span></a>
+                {% else %}
+                    <span class="text-secondary">No downloadable files available.</span>
+                {% endfor %}
+            </div>
         </div>
         {% for title, content, empty_text, color in [
             ("Connection Info", connection, "No connection metadata available.", "text-light"),
             ("Matched Triggers", triggers, "No critical triggers matched.", "text-warning"),
+            ("File Events", file_events, "No file events recorded.", "text-warning"),
             ("Executed Commands", commands, "No commands recorded.", "text-info"),
             ("Full Terminal Output", terminal, "No terminal log recorded.", "text-success")
         ] %}

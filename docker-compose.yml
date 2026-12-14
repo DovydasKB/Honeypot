@@ -51,7 +51,8 @@ services:
     networks:
       - internal_net
     volumes:
-      - collector_db:/app/db:ro
+      - collector_db:/app/db:rw
+      - shared_logs:/app/source_logs:rw
 
 networks:
   public_net:

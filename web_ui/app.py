@@ -1,10 +1,100 @@
+import hmac
 import json
 import os
+import re
+import secrets
+import shutil
 
-from flask import Flask, abort, render_template
+from flask import (
+    Flask,
+    abort,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+    session,
+    url_for,
+)
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 DB_PATH = "/app/db/sessions"
+SOURCE_SESSION_PATH = "/app/source_logs/sessions"
+SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]+$")
+SESSION_FILES = (
+    "archive.log",
+    "commands.log",
+    "connection.json",
+    "errors.log",
+    "files.log",
+    "files.sqsh",
+    "input.bin",
+    "session_end.txt",
+    "terminal.log",
+    "timing.log",
+    "triggers.log",
+)
+MITRE_RULES = (
+    (
+        "T1003.008",
+        "OS Credential Dumping: /etc/passwd and /etc/shadow",
+        (re.compile(r"/etc/shadow\b", re.IGNORECASE),),
+        (re.compile(r"/etc/shadow\b", re.IGNORECASE),),
+    ),
+    (
+        "T1046",
+        "Network Service Discovery",
+        (re.compile(r"\bnmap\b", re.IGNORECASE),),
+        (),
+    ),
+    (
+        "T1057",
+        "Process Discovery",
+        (re.compile(r"\b(?:ps|pgrep|pidof|top|htop)\b", re.IGNORECASE),),
+        (),
+    ),
+    (
+        "T1059.004",
+        "Command and Scripting Interpreter: Unix Shell",
+        (re.compile(r"\S"),),
+        (),
+    ),
+    (
+        "T1070.004",
+        "Indicator Removal: File Deletion",
+        (re.compile(r"\brm\b", re.IGNORECASE),),
+        (),
+    ),
+    (
+        "T1082",
+        "System Information Discovery",
+        (
+            re.compile(
+                r"\b(?:uname|hostname|lscpu|lsb_release)\b|/proc/(?:version|cpuinfo|meminfo)\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (re.compile(r"/proc/(?:version|cpuinfo|meminfo)\b", re.IGNORECASE),),
+    ),
+    (
+        "T1083",
+        "File and Directory Discovery",
+        (re.compile(r"\b(?:ls|find|locate|tree|stat)\b", re.IGNORECASE),),
+        (),
+    ),
+    (
+        "T1087.001",
+        "Account Discovery: Local Account",
+        (),
+        (re.compile(r"/etc/passwd\b", re.IGNORECASE),),
+    ),
+    (
+        "T1105",
+        "Ingress Tool Transfer",
+        (re.compile(r"\b(?:wget|curl|tftp|scp|sftp)\b", re.IGNORECASE),),
+        (),
+    ),
+)
 
 
 def read_file(path):
@@ -13,6 +103,57 @@ def read_file(path):
             return file.read()
     except FileNotFoundError:
         return ""
+
+
+def identify_mitre_techniques(commands, file_events):
+    command_lines = commands.splitlines()
+    file_lines = file_events.splitlines()
+    detections = []
+
+    for technique_id, name, command_patterns, file_patterns in MITRE_RULES:
+        evidence = []
+        seen = set()
+        for lines, patterns in (
+            (command_lines, command_patterns),
+            (file_lines, file_patterns),
+        ):
+            for line in lines:
+                if line.strip() and any(pattern.search(line) for pattern in patterns):
+                    clean_line = line.strip()
+                    if clean_line not in seen:
+                        evidence.append(clean_line)
+                        seen.add(clean_line)
+        if evidence:
+            detections.append(
+                {"id": technique_id, "name": name, "evidence": evidence}
+            )
+
+    return detections
+
+
+def get_session_dir(session_id):
+    if not SESSION_ID_PATTERN.fullmatch(session_id):
+        abort(404)
+
+    session_dir = os.path.join(DB_PATH, session_id)
+    if os.path.islink(session_dir) or not os.path.isdir(session_dir):
+        abort(404)
+    return session_dir
+
+
+def get_source_session_dir(session_id):
+    session_dir = os.path.join(SOURCE_SESSION_PATH, session_id)
+    if os.path.islink(session_dir):
+        abort(404)
+    return session_dir
+
+
+def get_csrf_token():
+    token = session.get("csrf_token")
+    if token is None:
+        token = secrets.token_urlsafe(32)
+        session["csrf_token"] = token
+    return token
 
 
 def get_sessions():
@@ -24,6 +165,8 @@ def get_sessions():
         session_dir = os.path.join(DB_PATH, session_id)
         if not os.path.isdir(session_dir):
             continue
+        if not os.path.isfile(os.path.join(session_dir, ".complete")):
+            continue
 
         try:
             with open(
@@ -33,17 +176,19 @@ def get_sessions():
         except (FileNotFoundError, json.JSONDecodeError):
             connection = {}
 
+        commands = read_file(os.path.join(session_dir, "commands.log"))
+        file_events = read_file(os.path.join(session_dir, "files.log"))
+        techniques = identify_mitre_techniques(commands, file_events)
         sessions.append(
             {
                 "id": session_id,
                 "ip": connection.get("ip", "unknown"),
                 "started": connection.get("started", "unknown"),
-                "commands_count": len(
-                    read_file(os.path.join(session_dir, "commands.log")).splitlines()
-                ),
+                "commands_count": len(commands.splitlines()),
                 "triggers_count": len(
                     read_file(os.path.join(session_dir, "triggers.log")).splitlines()
                 ),
+                "techniques": techniques,
             }
         )
 
@@ -60,23 +205,70 @@ def index():
         total_attacks=len(sessions),
         unique_ips=len({session["ip"] for session in sessions}),
         total_triggers=sum(session["triggers_count"] for session in sessions),
+        total_techniques=sum(len(session["techniques"]) for session in sessions),
     )
 
 
 @app.route("/session/<session_id>")
 def session_detail(session_id):
-    session_dir = os.path.join(DB_PATH, session_id)
-    if not os.path.isdir(session_dir):
+    session_dir = get_session_dir(session_id)
+    if not os.path.isfile(os.path.join(session_dir, ".complete")):
         abort(404)
+
+    commands = read_file(os.path.join(session_dir, "commands.log"))
+    file_events = read_file(os.path.join(session_dir, "files.log"))
 
     return render_template(
         "detail.html",
         session_id=session_id,
         connection=read_file(os.path.join(session_dir, "connection.json")),
-        commands=read_file(os.path.join(session_dir, "commands.log")),
+        commands=commands,
         triggers=read_file(os.path.join(session_dir, "triggers.log")),
         terminal=read_file(os.path.join(session_dir, "terminal.log")),
+        file_events=file_events,
+        techniques=identify_mitre_techniques(commands, file_events),
+        files=[
+            name
+            for name in SESSION_FILES
+            if os.path.isfile(os.path.join(session_dir, name))
+            and not os.path.islink(os.path.join(session_dir, name))
+        ],
+        csrf_token=get_csrf_token(),
     )
+
+
+@app.route("/session/<session_id>/files/<filename>/download")
+def download_session_file(session_id, filename):
+    if filename not in SESSION_FILES:
+        abort(404)
+
+    session_dir = get_session_dir(session_id)
+    if not os.path.isfile(os.path.join(session_dir, ".complete")):
+        abort(404)
+
+    file_path = os.path.join(session_dir, filename)
+    if not os.path.isfile(file_path) or os.path.islink(file_path):
+        abort(404)
+
+    return send_from_directory(session_dir, filename, as_attachment=True)
+
+
+@app.route("/session/<session_id>/delete", methods=["POST"])
+def delete_session(session_id):
+    token = session.get("csrf_token", "")
+    submitted_token = request.form.get("csrf_token", "")
+    if not token or not hmac.compare_digest(token, submitted_token):
+        abort(400)
+
+    session_dir = get_session_dir(session_id)
+    if not os.path.isfile(os.path.join(session_dir, ".complete")):
+        abort(409)
+
+    source_session_dir = get_source_session_dir(session_id)
+    if os.path.isdir(source_session_dir):
+        shutil.rmtree(source_session_dir)
+    shutil.rmtree(session_dir)
+    return redirect(url_for("index"))
 
 
 if __name__ == "__main__":
