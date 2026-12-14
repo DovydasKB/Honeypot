@@ -17,8 +17,8 @@
                 <a href="/" class="btn btn-outline-light btn-sm d-inline-flex align-items-center py-0 px-2" style="font-size: 0.75rem; height: 24px;">Back to Dashboard</a>
             </div>
         </div>
-        <div class="card card-custom mb-3">
-            <div class="card-header card-header-custom">MITRE ATT&CK Technique Matches</div>
+        <details class="card card-custom mb-3 collapsible-card" open>
+            <summary class="card-header card-header-custom">MITRE ATT&CK Technique Matches</summary>
             <div class="card-body py-2 px-3">
                 {% for technique in techniques %}
                     <div class="border-bottom border-secondary py-1{% if loop.first %} pt-0{% endif %}">
@@ -44,7 +44,7 @@
                     <span class="text-secondary">No technique matches found.</span>
                 {% endfor %}
             </div>
-        </div>
+        </details>
         <div class="card card-custom mb-3">
             <div class="card-header card-header-custom">Session Files</div>
             <div class="card-body d-flex flex-wrap gap-2">
@@ -55,19 +55,24 @@
                 {% endfor %}
             </div>
         </div>
+        <div class="card card-custom mb-3">
+            <div class="card-header card-header-custom">Connection Info</div>
+            <div class="card-body p-2">
+                <pre class="text-light m-0"><code>{{ connection or "No connection metadata available." }}</code></pre>
+            </div>
+        </div>
         {% for title, content, empty_text, color in [
-            ("Connection Info", connection, "No connection metadata available.", "text-light"),
             ("Matched Triggers", triggers, "No critical triggers matched.", "text-warning"),
             ("File Events", file_events, "No file events recorded.", "text-warning"),
-            ("Executed Commands", commands, "No commands recorded.", "text-info"),
-            ("Full Terminal Output", terminal, "No terminal log recorded.", "text-success")
+            ("Full Terminal Output", terminal, "No terminal log recorded.", "text-success"),
+            ("Executed Commands", commands, "No commands recorded.", "text-info")
         ] %}
-            <div class="card card-custom mb-3">
-                <div class="card-header card-header-custom">{{ title }}</div>
+            <details class="card card-custom mb-3 collapsible-card" open>
+                <summary class="card-header card-header-custom">{{ title }}</summary>
                 <div class="card-body p-2">
                     <pre class="{{ color }} m-0"{% if title == "Full Terminal Output" %} style="max-height: 350px; overflow-y: scroll;"{% endif %}><code>{{ content or empty_text }}</code></pre>
                 </div>
-            </div>
+            </details>
         {% endfor %}
     </div>
 </body>
