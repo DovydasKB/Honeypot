@@ -39,6 +39,48 @@ class MitreDetectionTests(unittest.TestCase):
         self.assertIn("T1552.001", by_id)
         self.assertIn("T1560.001", by_id)
 
+    def test_detects_additional_shell_script_techniques(self):
+        detections = app.identify_mitre_techniques(
+            "echo '*/5 * * * * run-backup' >> /etc/cron.d/backup\n"
+            "printf payload | base64 --decode\n"
+            "history -c\n"
+            "useradd backup\n"
+            "systemctl enable backup.service\n"
+            "echo startup >> /root/.bashrc\n",
+            "CREATE /etc/systemd/system/backup.service\n",
+        )
+
+        by_id = {detection["id"]: detection for detection in detections}
+        for technique_id in (
+            "T1053.003",
+            "T1070.003",
+            "T1136.001",
+            "T1140",
+            "T1543.002",
+            "T1546.004",
+        ):
+            self.assertIn(technique_id, by_id)
+
+    def test_detects_additional_discovery_persistence_and_defense_techniques(self):
+        detections = app.identify_mitre_techniques(
+            "ping -c 1 10.0.0.1\n"
+            "echo startup > /etc/rc.local\n"
+            "cat key >> /root/.ssh/authorized_keys\n"
+            "modprobe demo\n"
+            "iptables -F\n",
+            "CREATE /etc/modules-load.d/demo.conf\n",
+        )
+
+        by_id = {detection["id"]: detection for detection in detections}
+        for technique_id in (
+            "T1018",
+            "T1037.004",
+            "T1098.004",
+            "T1547.006",
+            "T1562.004",
+        ):
+            self.assertIn(technique_id, by_id)
+
 
 class SessionFileRouteTests(unittest.TestCase):
     def setUp(self):
@@ -77,6 +119,20 @@ class SessionFileRouteTests(unittest.TestCase):
         self.assertIn(b"MITRE ATT&CK Technique Matches", response.data)
         self.assertIn(b"commands.log", response.data)
         self.assertIn(b"Delete", response.data)
+
+    def test_dashboard_limits_visible_techniques_to_three(self):
+        commands = "ip addr\nwhoami\nnmap 127.0.0.1\nps aux\n"
+        with open(os.path.join(self.session_dir, "commands.log"), "wb") as log:
+            log.write(commands.encode("utf-8"))
+
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"T1016", response.data)
+        self.assertIn(b"T1033", response.data)
+        self.assertIn(b"T1046", response.data)
+        self.assertIn(b"+2", response.data)
+        self.assertNotIn(b"T1057", response.data)
 
     def test_detail_collapses_evidence_after_five_lines(self):
         commands = "\n".join(f"echo evidence-{index}" for index in range(1, 8))

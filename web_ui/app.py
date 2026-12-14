@@ -55,6 +55,17 @@ MITRE_RULES = (
         (re.compile(r"/etc/(?:hosts|resolv\.conf)\b", re.IGNORECASE),),
     ),
     (
+        "T1018",
+        "Remote System Discovery",
+        (
+            re.compile(
+                r"\b(?:ping6?|fping|arp-scan)\b|\bip\s+neigh(?:bor)?\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (),
+    ),
+    (
         "T1033",
         "System Owner/User Discovery",
         (re.compile(r"\b(?:whoami|id|who|w|users|logname)\b", re.IGNORECASE),),
@@ -87,6 +98,130 @@ MITRE_RULES = (
         "Command and Scripting Interpreter: Unix Shell",
         (re.compile(r"\S"),),
         (),
+    ),
+    (
+        "T1053.003",
+        "Scheduled Task/Job: Cron",
+        (
+            re.compile(
+                r"\bcrontab\b|/etc/cron\.(?:d|daily|hourly|weekly|monthly)\b|"
+                r"/var/spool/cron\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            re.compile(
+                r"/etc/cron\.(?:d|daily|hourly|weekly|monthly)\b|"
+                r"/var/spool/cron\b",
+                re.IGNORECASE,
+            ),
+        ),
+    ),
+    (
+        "T1037.004",
+        "Boot or Logon Initialization Scripts: RC Scripts",
+        (
+            re.compile(
+                r"\b(?:update-rc\.d|rc-update)\b|/etc/rc\.local\b|"
+                r"/etc/init\.d/[^/\s;]+",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            re.compile(
+                r"/etc/rc\.local\b|/etc/init\.d/[^/\s]+",
+                re.IGNORECASE,
+            ),
+        ),
+    ),
+    (
+        "T1070.003",
+        "Indicator Removal: Clear Command History",
+        (
+            re.compile(
+                r"\bhistory\s+-c\b|\bunset\s+HISTFILE\b|"
+                r"\btruncate\b[^;\n]*\.(?:bash|zsh|sh)_history\b|"
+                r">\s*[^;\n]*\.(?:bash|zsh|sh)_history\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (),
+    ),
+    (
+        "T1136.001",
+        "Create Account: Local Account",
+        (re.compile(r"\b(?:useradd|adduser)\b", re.IGNORECASE),),
+        (),
+    ),
+    (
+        "T1098.004",
+        "Account Manipulation: SSH Authorized Keys",
+        (
+            re.compile(
+                r"\.ssh/authorized_keys\b|\bssh-copy-id\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (re.compile(r"\.ssh/authorized_keys\b", re.IGNORECASE),),
+    ),
+    (
+        "T1140",
+        "Deobfuscate/Decode Files or Information",
+        (
+            re.compile(
+                r"\bbase64\s+(?:-[dD]|--decode)\b|"
+                r"\bopenssl\s+enc\b[^;\n]*\s-d\b|\bxxd\s+-r\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (),
+    ),
+    (
+        "T1543.002",
+        "Create or Modify System Process: Systemd Service",
+        (
+            re.compile(
+                r"\bsystemctl\s+(?:enable|start|daemon-reload)\b|"
+                r"/etc/systemd/system/[^/\s]+\.service\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (re.compile(r"/etc/systemd/system/[^/\s]+\.service\b", re.IGNORECASE),),
+    ),
+    (
+        "T1547.006",
+        "Boot or Logon Autostart Execution: Kernel Modules and Extensions",
+        (
+            re.compile(
+                r"\b(?:insmod|modprobe)\b|"
+                r"/etc/modules(?:-load\.d/[^/\s]+)?\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            re.compile(
+                r"/etc/modules(?:-load\.d/[^/\s]+)?\b",
+                re.IGNORECASE,
+            ),
+        ),
+    ),
+    (
+        "T1546.004",
+        "Event Triggered Execution: Unix Shell Configuration Modification",
+        (
+            re.compile(
+                r"\.(?:bashrc|bash_profile|bash_login|profile|zshrc|zprofile)\b|"
+                r"/etc/profile(?:\.d/[\w.-]+)?\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            re.compile(
+                r"\.(?:bashrc|bash_profile|bash_login|profile|zshrc|zprofile)\b|"
+                r"/etc/profile(?:\.d/[\w.-]+)?\b",
+                re.IGNORECASE,
+            ),
+        ),
     ),
     (
         "T1070.004",
@@ -147,6 +282,18 @@ MITRE_RULES = (
                 re.IGNORECASE,
             ),
         ),
+    ),
+    (
+        "T1562.004",
+        "Impair Defenses: Disable or Modify System Firewall",
+        (
+            re.compile(
+                r"\bufw\s+disable\b|\biptables\s+(?:-F|--flush|-D)\b|"
+                r"\bnft\s+flush\s+ruleset\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (),
     ),
     (
         "T1560.001",

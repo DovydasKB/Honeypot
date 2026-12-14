@@ -52,11 +52,14 @@
                                 <td>{{ session.commands_count }}</td>
                                 <td><span class="badge bg-warning text-dark">{{ session.triggers_count }}</span></td>
                                 <td>
-                                    {% for technique in session.techniques %}
+                                    {% for technique in session.techniques[:3] %}
                                         <span class="badge bg-info text-dark" title="{{ technique.name }}">{{ technique.id }}</span>
                                     {% else %}
                                         <span class="text-secondary">None</span>
                                     {% endfor %}
+                                    {% if session.techniques|length > 3 %}
+                                        <span class="badge bg-secondary" title="{{ session.techniques|length - 3 }} more techniques">+{{ session.techniques|length - 3 }}</span>
+                                    {% endif %}
                                 </td>
                                 <td class="text-end pe-3">
                                     <a href="{{ url_for('session_detail', session_id=session.id) }}" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 0.75rem;">View</a>
