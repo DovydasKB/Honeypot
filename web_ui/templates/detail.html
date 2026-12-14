@@ -8,7 +8,7 @@
 <body>
     <div class="container my-4">
         <div class="d-flex align-items-center justify-content-between mb-3">
-            <h2 class="h6 m-0 font-monospace" style="color: #94a3b8;">Session: <span class="text-light">{{ session_id }}</span></h2>
+            <h2 class="h6 m-0 font-monospace text-muted-custom">Session: <span class="text-light">{{ session_id }}</span></h2>
             <div class="d-flex align-items-center gap-2">
                 <form method="post" action="{{ url_for('delete_session', session_id=session_id) }}" class="m-0" onsubmit="return confirm('Permanently delete this session and its files?');">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -16,7 +16,6 @@
                 </form>
                 <a href="/" class="btn btn-outline-light btn-sm d-inline-flex align-items-center py-0 px-2" style="font-size: 0.75rem; height: 24px;">Back to Dashboard</a>
             </div>
-        </div>
         </div>
         <div class="card card-custom mb-3">
             <div class="card-header card-header-custom">MITRE ATT&CK Technique Matches</div>

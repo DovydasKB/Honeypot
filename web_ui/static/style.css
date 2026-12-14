@@ -43,14 +43,17 @@ body {
 }
 
 .metric-card {
-    padding: 0.6rem 1rem !important;
+    padding: 0.6rem 1rem;
 }
 
 .metric-title {
     font-size: 0.65rem;
     letter-spacing: 0.05em;
-    color: #94a3b8 !important;
-    margin-bottom: 0.1rem;
+    color: #94a3b8;
+}
+
+.text-muted-custom {
+    color: #94a3b8;
 }
 
 .metric-value {

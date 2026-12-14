@@ -21,7 +21,7 @@
             ] %}
                 <div class="col-md-3">
                     <div class="card card-custom metric-card">
-                        <span class="small text-uppercase fw-bold metric-title">{{ title }}</span>
+                        <span class="text-uppercase fw-bold metric-title">{{ title }}</span>
                         <h4 class="metric-value">{{ value }}</h4>
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                             </tr>
                         {% else %}
                             <tr>
-                                <td colspan="7" class="text-center py-4" style="color: #94a3b8;">No intrusion sessions captured yet.</td>
+                                <td colspan="7" class="text-center py-4 text-muted-custom">No intrusion sessions captured yet.</td>
                             </tr>
                         {% endfor %}
                     </tbody>
