@@ -36,7 +36,8 @@ RUN chown root:root /jail && chmod 755 /jail
 RUN chown root:root /jail/root && chmod 700 /jail/root
 COPY pack_logs.sh /app/
 COPY start.sh /app/
-RUN chmod +x /app/pack_logs.sh /app/start.sh
+RUN sed -i 's/\r$//' /app/*.sh /etc/ssh/sshd_config /etc/pam.d/sshd && \
+    chmod +x /app/*.sh
 RUN mkdir -p /jail/root/backups
 
 RUN printf 'DB_USER=backup_admin\nDB_PASSWORD=backup_2024\n' \
