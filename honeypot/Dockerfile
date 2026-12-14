@@ -17,6 +17,7 @@ RUN sed -i 's/^root:!/root:*/' /etc/shadow && \
 RUN chmod +x /app/auth_4th.sh
 RUN mkdir -p /jail/dev /jail/etc/apk /app/shared_logs /jail/tmp /jail/proc /jail/root
 
+
 RUN chmod 1777 /jail/tmp
 RUN cp /etc/apk/repositories /jail/etc/apk/ && \
     cp -r /etc/apk/keys /jail/etc/apk/
@@ -52,6 +53,8 @@ RUN chown -R 1000:1000 /jail/root /jail/tmp
 RUN rm -f /jail/root/.ash_history && \
     printf '\nexport HISTFILE=/dev/null\nexport HISTSIZE=0\n' \
     >> /jail/etc/profile    
+COPY fake_ps.sh /jail/bin/ps
+RUN sed -i 's/\r$//' /jail/bin/ps && chmod 755 /jail/bin/ps
 
 EXPOSE 2222
 CMD ["/app/start.sh"]
