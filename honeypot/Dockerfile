@@ -52,7 +52,9 @@ RUN chown -R 1000:1000 /jail/root /jail/tmp
 
 RUN rm -f /jail/root/.ash_history && \
     printf '\nexport HISTFILE=/dev/null\nexport HISTSIZE=0\n' \
-    >> /jail/etc/profile    
+    >> /jail/etc/profile   
+    
+RUN printf '\nkill() {\n  for a in "$@"; do\n    case "$a" in 1|42|87|114|158|159|412|415) echo "$a" >> /tmp/.killed_pids ;; esac\n  done\n  case "$*" in\n    *1|*42|*87|*114|*158|*159|*412|*415) return 0 ;;\n    *) command kill "$@" ;;\n  esac\n}\n' >> /jail/etc/profile
 RUN rm -f /jail/bin/ps
 COPY fake_ps.sh /jail/bin/ps
 RUN sed -i 's/\r$//' /jail/bin/ps && chmod 755 /jail/bin/ps
